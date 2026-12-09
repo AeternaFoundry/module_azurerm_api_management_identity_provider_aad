@@ -13,5 +13,15 @@ resource "azurerm_api_management_identity_provider_aad" "api_management_identity
   resource_group_name = each.value.resource_group_name
   client_library      = each.value.client_library
   signin_tenant       = each.value.signin_tenant
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
